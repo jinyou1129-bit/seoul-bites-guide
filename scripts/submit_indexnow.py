@@ -26,6 +26,21 @@ def key_info():
     return None, None
 
 
+def live(urls):
+    """Keep only URLs that already answer 200: IndexNow rejects the whole batch if one
+    URL is not live yet, and the daily job pings before GitHub Pages publishes."""
+    ok = []
+    for url in urls:
+        try:
+            req = urllib.request.Request(url, method='HEAD')
+            with urllib.request.urlopen(req, timeout=10) as resp:
+                if resp.status == 200:
+                    ok.append(url)
+        except Exception:
+            continue
+    return ok
+
+
 def main():
     key, name = key_info()
     if not key:
@@ -37,6 +52,10 @@ def main():
             print('indexnow: no sitemap')
             return 1
         urls = [u.strip() for u in re.findall(r'<loc>(.*?)</loc>', SITEMAP.read_text(encoding='utf-8'))]
+    urls = live(urls)
+    if not urls:
+        print('indexnow: no live URLs to submit')
+        return 0
     host = urls[0].split('/')[2]
     key_location = f'https://{host}/{ROOT.name}/{name}'
     payload = {'host': host, 'key': key, 'keyLocation': key_location, 'urlList': urls}
