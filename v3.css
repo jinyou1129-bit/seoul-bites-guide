@@ -78,3 +78,6 @@ main :is(h2, h3)[id]{scroll-margin-top:88px}
   body:has(.mobile-quick-actions) .saved-dock,
   body:has(.mobile-quick-actions) .wishlist-dock{bottom:4.9rem}
 }
+
+/* Hidden legacy counters while the V3 filter is active */
+.district-count[hidden]{display:none}
