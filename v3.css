@@ -70,3 +70,11 @@
   .v3-glance{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media print{.v3-jump,.v3-filterbar,.v3-recent{display:none!important}}
+
+/* Anchor jumps must clear the sticky "On this page" bar */
+main :is(h2, h3)[id]{scroll-margin-top:88px}
+/* Keep the saved-list dock clear of the mobile quick-action bar */
+@media(max-width:768px){
+  body:has(.mobile-quick-actions) .saved-dock,
+  body:has(.mobile-quick-actions) .wishlist-dock{bottom:4.9rem}
+}

@@ -407,6 +407,7 @@ PAGES = {
         ],
     },
     'seoul-food-culture-and-etiquette-guide': {
+        'time_label': 'Read time',
         'takeaways': [
             'No tipping: pay the bill at the counter or table as the restaurant directs.',
             'Banchan refills are often free; press the table bell once or say “jeogiyo”.',
@@ -475,6 +476,7 @@ PAGES = {
         ],
     },
     'seoul-must-eat-dishes-index': {
+        'time_label': 'Read time',
         'takeaways': [
             '15 dishes with indicative won ranges and a 0–3 spice rating.',
             'The prices are estimates, not quotes; portions and spice vary by venue.',
@@ -544,6 +546,7 @@ PAGES = {
     },
     # ---- new in V3 ----
     'seoul-street-food-prices-guide': {
+        'time_label': 'Read time',
         'takeaways': [
             'A price table for 15 street foods with typical won ranges and where to find each one.',
             'Tourist areas charge more than neighbourhood markets — compare two stalls before the first purchase.',

@@ -32,7 +32,7 @@ def takeaways(slug: str, d: dict) -> str:
     lis = ''.join(f'<li>{escape(x)}</li>' for x in d['takeaways'])
     rows = ''.join(
         f'<div><dt>{k}</dt><dd>{escape(d[key])}</dd></div>'
-        for k, key in (('Where', 'where'), ('Time needed', 'time'),
+        for k, key in (('Where', 'where'), (d.get('time_label', 'Time needed'), 'time'),
                        ('Budget', 'budget'), ('Best time', 'best'))
     )
     return (
