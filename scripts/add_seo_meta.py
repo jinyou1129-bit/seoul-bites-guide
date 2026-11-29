@@ -40,6 +40,8 @@ IMAGES = {
     'seoul-food-culture-and-etiquette-guide.html': U.format(id='photo-1590301157890-4810ed352733'),
     'seoul-halal-and-vegetarian-guide.html': U.format(id='photo-1590301157890-4810ed352733'),
     'seoul-must-eat-dishes-index.html': U.format(id='photo-1590301157890-4810ed352733'),
+    'seoul-street-food-prices-guide.html': U.format(id='photo-1541696432-82c6da8ce7bf'),
+    'solo-dining-in-seoul-guide.html': U.format(id='photo-1590301157890-4810ed352733'),
 }
 DEFAULT_IMAGE = U.format(id='photo-1538485399081-7191377e8241')
 
