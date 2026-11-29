@@ -23,9 +23,11 @@
 
   /* ---------------- jump nav ---------------- */
   function buildJumpNav() {
+    // Not on the homepage: it is a hub page, not a long article.
+    if (/(^|\/)index\.html$|\/$/.test(location.pathname)) return;
     var main = doc.querySelector('main');
     if (!main) return;
-    var skip = '.v3-takeaways, .v3-recent, .read-next, .related-guides, .subscribe-box, .share-bar, .ad-slot, .post-nav, .v3-checklist, footer';
+    var skip = '.v3-takeaways, .v3-recent, .read-next, .related-guides, .subscribe-box, .share-bar, .ad-slot, .post-nav, .v3-checklist, #guide-phrasebook, #phrasebook, .address-toolkit, .trip-toolkit, footer';
     var heads = [].slice.call(main.querySelectorAll('h2')).filter(function (h) {
       return !h.closest(skip) && h.textContent.trim().length > 1;
     });
