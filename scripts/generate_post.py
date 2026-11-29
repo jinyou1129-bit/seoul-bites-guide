@@ -79,7 +79,7 @@ def main():
  print('Published',name,'on',date)
  try:
   import add_engage, add_seo_meta, add_structured_data, improve_seo, add_related_links, rebuild_sitemap
-  import fix_placeholders, build_v3, rebuild_rss
+  import fix_placeholders, build_v3, rebuild_rss, submit_indexnow
   add_seo_meta.main()
   improve_seo.main()
   add_related_links.main()
@@ -89,6 +89,7 @@ def main():
   fix_placeholders.main()
   rebuild_sitemap.main()
   rebuild_rss.main()
+  submit_indexnow.main()
  except Exception as e:
   print('SEO blocks not refreshed:',e)
 if __name__=='__main__': main()

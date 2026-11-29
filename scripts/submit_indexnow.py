@@ -1,0 +1,58 @@
+#!/usr/bin/env python3
+"""Ping IndexNow with the site's sitemap URLs (safe to run after a publish).
+
+The key is detected from the 32-character hex .txt file at the repo root, whose
+content must equal its filename. Failures are reported but never raise, so a
+publish task is not blocked by a search-engine API.
+
+Run: python3 scripts/submit_indexnow.py [url ...]
+"""
+from pathlib import Path
+import json
+import re
+import sys
+import urllib.error
+import urllib.request
+
+ROOT = Path(__file__).resolve().parent.parent
+SITEMAP = ROOT / 'sitemap.xml'
+
+
+def key_info():
+    for path in sorted(ROOT.glob('*.txt')):
+        stem = path.stem
+        if re.fullmatch(r'[0-9a-f]{32}', stem) and path.read_text().strip() == stem:
+            return stem, path.name
+    return None, None
+
+
+def main():
+    key, name = key_info()
+    if not key:
+        print('indexnow: no key file found')
+        return 1
+    urls = sys.argv[1:]
+    if not urls:
+        if not SITEMAP.exists():
+            print('indexnow: no sitemap')
+            return 1
+        urls = [u.strip() for u in re.findall(r'<loc>(.*?)</loc>', SITEMAP.read_text(encoding='utf-8'))]
+    host = urls[0].split('/')[2]
+    key_location = f'https://{host}/{ROOT.name}/{name}'
+    payload = {'host': host, 'key': key, 'keyLocation': key_location, 'urlList': urls}
+    req = urllib.request.Request('https://api.indexnow.org/indexnow',
+                                 data=json.dumps(payload).encode(),
+                                 headers={'Content-Type': 'application/json; charset=utf-8'})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            print(f'indexnow: {resp.status} for {len(urls)} URLs')
+            return 0
+    except urllib.error.HTTPError as exc:
+        print(f'indexnow: HTTP {exc.code}')
+    except Exception as exc:  # network is best-effort
+        print(f'indexnow: {exc}')
+    return 1
+
+
+if __name__ == '__main__':
+    sys.exit(main())
