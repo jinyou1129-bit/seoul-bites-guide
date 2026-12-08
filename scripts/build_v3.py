@@ -147,6 +147,8 @@ def main() -> None:
     # Pages written later by the daily generator still get the V3 shell, with
     # summary text derived from their own body copy.
     for path in sorted(ROOT.glob('*.html')):
+        if not path.is_file():
+            continue
         slug = path.stem
         if path.name in SKIP or slug in v3_data.PAGES:
             continue

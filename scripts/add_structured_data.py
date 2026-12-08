@@ -146,6 +146,8 @@ def apply_file(path):
 def main():
     changed = 0
     for path in sorted(ROOT.glob('*.html')):
+        if not path.is_file():
+            continue
         changed += bool(apply_file(path))
     print(f'structured data written to {changed} pages')
 

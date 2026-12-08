@@ -3,6 +3,7 @@
 from datetime import datetime, timezone, timedelta
 from html import escape as esc
 from pathlib import Path
+import re
 import xml.etree.ElementTree as ET
 ROOT=Path(__file__).resolve().parent.parent
 BASE='https://jinyou1129-bit.github.io/seoul-bites-guide/'
@@ -54,12 +55,39 @@ def render(t,date):
  ad='<div class="ad-slot"><div class="ad-label">Advertisement</div><p>Ad space available &mdash; <a href="./advertise.html">advertise with us</a></p></div>'
  return f"""<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{esc(title)} - Seoul Bites Guide</title><meta name="description" content="{esc(desc,quote=True)}"><link rel="canonical" href="{BASE}{slug}.html">{og_block}<link rel="stylesheet" href="./style.css"></head><body><div class="top-bar">Brands: reach travelers planning Korea trips &mdash; <a href="./advertise.html">Advertise here</a></div><header><div class="logo"><a href="./index.html" style="color:var(--primary);text-decoration:none">Seoul Bites Guide</a></div><nav><a href="./index.html#guides">Guides</a><a href="./about.html">About</a><a href="./advertise.html">Advertise</a><a href="./contact.html">Contact</a></nav></header><main class="container"><div class="disclosure">Disclosure: This page may contain affiliate links. If you book through them, we may earn a commission at no extra cost. Some links are affiliate links; they cost you nothing extra.</div><h1 style="font-size:2.1rem;margin-bottom:15px;line-height:1.25">{esc(title)}</h1><p style="color:var(--text-muted);margin-bottom:25px">Published {date}</p><p>{esc(intro)}</p><h2 style="font-size:1.4rem;margin:28px 0 12px;color:var(--primary)">What to try</h2><ul style="margin:12px 0 18px 20px">{items}</ul>{ad}<h2 style="font-size:1.4rem;margin:28px 0 12px;color:var(--primary)">A simple plan</h2><p>{esc(plan)}</p><div class="checklist"><h4>Before you order</h4><ul><li>Confirm prices, portions and payment methods before ordering.</li><li>Ask about allergens and cross-contact; recipes vary by vendor.</li><li>Check current hours and transport schedules; availability changes.</li></ul></div><h2>Book a Seoul food experience</h2><p>Booking links are affiliate links; prices and availability are set by each provider.</p><div><a class="btn" href="https://www.viator.com/Seoul/d973-ttd" rel="sponsored nofollow noopener" target="_blank">Browse Seoul food tours on Viator</a><a class="btn" href="https://www.getyourguide.com/seoul-l197/food-drinks-tc103/" rel="sponsored nofollow noopener" target="_blank">Seoul food tours on GetYourGuide</a><a class="btn" href="https://www.airalo.com/south-korea-esim" rel="sponsored nofollow noopener" target="_blank">Airalo eSIM for Korea</a></div><div class="faq-box"><h3>Frequently Asked Questions</h3>{faq}</div>{ad}<div class="subscribe-box"><h3>Get Free Seoul Food Secrets</h3><p>Fresh food guides and practical tips for exploring Seoul.</p><form class="subscribe-form" action="https://formsubmit.co/6e050f7a56168f151155544eb83bea9a" method="POST"><input type="hidden" name="_subject" value="Newsletter signup from Seoul Bites Guide"><input type="hidden" name="_captcha" value="false"><input type="hidden" name="_next" value="{BASE}{slug}.html?subscribed=1"><input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off"><input type="email" name="email" aria-label="Email address" placeholder="Your email address" required><button type="submit" class="btn">Subscribe</button></form><p class="form-note" id="sub-status" role="status" hidden style="display:none"><strong>Thanks! Your signup was sent.</strong> Look for Seoul food guides in your inbox.</p></div></main><footer><div><a href="./privacy.html">Privacy Policy</a> &bull; <a href="./about.html">About</a> &bull; <a href="./advertise.html">Advertise</a> &bull; <a href="./contact.html">Contact</a></div><div class="disclaimer">Prices and availability change. This is general travel information.</div><div>&copy; {date[:4]} Seoul Bites Guide.</div></footer><script src="./engage.js" defer></script><script>if(location.search.indexOf("subscribed=1")>-1){{var n=document.getElementById("sub-status");if(n){{n.hidden=false;n.style.display="block";}}}}</script></body></html>"""
 
+GRID_RE=re.compile(r'<div[^>]*class="[^"]*\bcard-grid\b[^"]*"[^>]*>',re.I)
+GUIDES_RE=re.compile(r'<section[^>]*\bid="guides"[^>]*>',re.I)
+
+
+def grid_offset(index):
+ """Position in index.html where the next guide card goes (right after the grid's opening tag).
+
+ The grid is found by class, not by an exact string, so a changed attribute order or
+ extra class names do not break the daily publish. Errors say what is missing instead
+ of failing later in the pipeline.
+ """
+ grids=GRID_RE.findall(index)
+ if len(grids)==1:
+  if not GUIDES_RE.search(index): print('Warning: guides section id missing in index.html')
+  return GRID_RE.search(index).end()
+ if len(grids)>1: raise ValueError(f'{len(grids)} card grids in index.html; expected exactly one')
+ section=GUIDES_RE.search(index)
+ if section:
+  first=index.find('<article class="card"',section.end())
+  if first!=-1: return first
+  close=index.find('</section>',section.end())
+  if close!=-1: return close
+ raise ValueError('No guides grid in index.html: expected <div class="card-grid"> inside <section id="guides">')
+
+
 def main():
  topic=next((t for t in TOPICS if not (ROOT/(t[0]+'.html')).exists()),None)
  if topic is None:
   print('Editorial queue exhausted; add new topics before the next post.'); return
- name=topic[0]+'.html'; date=datetime.now(timezone(timedelta(hours=9))).date().isoformat(); path=ROOT/'index.html'; index=path.read_text(encoding='utf-8'); marker='<div class="card-grid">'; href='./'+name
- if index.count(marker)!=1 or 'id="guides"' not in index: raise ValueError('Featured guides grid not found uniquely')
+ name=topic[0]+'.html'; date=datetime.now(timezone(timedelta(hours=9))).date().isoformat(); path=ROOT/'index.html'; index=path.read_text(encoding='utf-8'); href='./'+name
+ offset=grid_offset(index)
+ body_end=index.find('</body>')
+ if body_end!=-1 and offset>body_end: raise ValueError('Guides grid sits outside </body> in index.html; refusing to publish')
  if href in index: raise ValueError('Guide already linked; refusing duplicate')
  category,card_img,badge=CARD_META.get(topic[0],DEFAULT_CARD)
  short=topic[2] if len(topic[2])<=125 else topic[2][:122].rsplit(' ',1)[0]+'…'
@@ -70,12 +98,12 @@ def main():
   if root.tag!='{'+ns+'}urlset': raise ValueError('Unsupported sitemap format')
  else:
   root=ET.Element('{'+ns+'}urlset'); tree=ET.ElementTree(root)
-  for f in sorted(ROOT.glob('*.html')):
+  for f in (p for p in sorted(ROOT.glob('*.html')) if p.is_file()):
    u=ET.SubElement(root,'{'+ns+'}url'); ET.SubElement(u,'{'+ns+'}loc').text=BASE+f.name
  locs={x.text for x in root.findall('{'+ns+'}url/{'+ns+'}loc')}
  if BASE+name not in locs:
   u=ET.SubElement(root,'{'+ns+'}url'); ET.SubElement(u,'{'+ns+'}loc').text=BASE+name; ET.SubElement(u,'{'+ns+'}lastmod').text=date
- (ROOT/name).write_text(render(topic,date),encoding='utf-8'); path.write_text(index.replace(marker,marker+card,1),encoding='utf-8'); ET.indent(tree,space='  '); tree.write(site,encoding='utf-8',xml_declaration=True)
+ (ROOT/name).write_text(render(topic,date),encoding='utf-8'); path.write_text(index[:offset]+card+index[offset:],encoding='utf-8'); ET.indent(tree,space='  '); tree.write(site,encoding='utf-8',xml_declaration=True)
  print('Published',name,'on',date)
  try:
   import add_engage, add_seo_meta, add_structured_data, improve_seo, add_related_links, rebuild_sitemap

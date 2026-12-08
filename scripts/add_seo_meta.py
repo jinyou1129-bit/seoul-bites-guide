@@ -82,7 +82,7 @@ def main() -> None:
     changed = 0
     for path in sorted(ROOT.glob('*.html')):
         name = path.name
-        if name in SKIP:
+        if name in SKIP or not path.is_file():
             continue
         html = path.read_text(encoding='utf-8')
         head_end = html.find('</head>')

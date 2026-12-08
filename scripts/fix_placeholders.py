@@ -28,6 +28,8 @@ BUTTONS = (
 def main() -> None:
     changed = 0
     for path in sorted(ROOT.glob('*.html')):
+        if not path.is_file():
+            continue
         html = path.read_text(encoding='utf-8')
         original = html
 

@@ -28,7 +28,7 @@ def lastmod(name):
 
 def main():
     pages = [p.name for p in sorted(ROOT.glob('*.html'))
-             if p.name not in SKIP and not p.name.startswith('google')]
+             if p.is_file() and p.name not in SKIP and not p.name.startswith('google')]
     pages.sort(key=lambda n: (n != 'index.html', n))
     rows = []
     for name in pages:

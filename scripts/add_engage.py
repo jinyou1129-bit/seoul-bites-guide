@@ -56,6 +56,8 @@ def main() -> None:
 
     # any guide page added later (the daily generator) joins the rotation with a default label
     for path in sorted(ROOT.glob('*.html')):
+        if not path.is_file():
+            continue
         if path.name not in pages and path.name not in NON_GUIDE:
             html = path.read_text(encoding='utf-8')
             title = unescape(text_of(html, r'<title>(.*?)</title>'))
