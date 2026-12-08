@@ -57,7 +57,10 @@ def main():
         print('indexnow: no live URLs to submit')
         return 0
     host = urls[0].split('/')[2]
-    key_location = f'https://{host}/{ROOT.name}/{name}'
+    # The key file lives at the site root, which is not always the checkout folder's
+    # name (a copy checked out as another directory produced the wrong keyLocation).
+    site_base = urls[0].rsplit('/', 1)[0] + '/'
+    key_location = f'{site_base}{name}'
     payload = {'host': host, 'key': key, 'keyLocation': key_location, 'urlList': urls}
     req = urllib.request.Request('https://api.indexnow.org/indexnow',
                                  data=json.dumps(payload).encode(),
@@ -67,7 +70,11 @@ def main():
             print(f'indexnow: {resp.status} for {len(urls)} URLs')
             return 0
     except urllib.error.HTTPError as exc:
-        print(f'indexnow: HTTP {exc.code}')
+        try:
+            body = exc.read().decode('utf-8', 'replace')[:300]
+        except Exception:
+            body = ''
+        print(f'indexnow: HTTP {exc.code} {body}'.rstrip())
     except Exception as exc:  # network is best-effort
         print(f'indexnow: {exc}')
     return 1
