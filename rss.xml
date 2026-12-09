@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0">
   <channel>
+    <item>
+      <title>Gwangjang Market: 7 Seoul Bites to Try</title>
+      <link>https://jinyou1129-bit.github.io/seoul-bites-guide/seoul-gwangjang-market-seven-bites-guide.html</link>
+      <description>A practical Gwangjang Market food guide with seven foods to look for, Korean ordering phrases, tips and FAQs.</description>
+      <pubDate>Wed, 09 Dec 2026 14:56:36 +0900</pubDate>
+      <guid isPermaLink="true">https://jinyou1129-bit.github.io/seoul-bites-guide/seoul-gwangjang-market-seven-bites-guide.html</guid>
+    </item>
     <title>Seoul Bites Guide | Korean Food &amp; Dining for Travelers</title>
     <link>https://jinyou1129-bit.github.io/seoul-bites-guide/</link>
     <description>Curated food guides, restaurant ordering tips, and street eats in Seoul.</description>
@@ -43,7 +50,7 @@
     <item>
       <title>Noryangjin Fish Market: 7 Seafood Shopping Tips</title>
       <link>https://jinyou1129-bit.github.io/seoul-bites-guide/seoul-noryangjin-fish-market-guide.html</link>
-      <description>A practical English guide to buying seafood at Seoul&#x27;s Noryangjin Market, with restaurant payment clues and Korean phrase cards.</description>
+      <description>A practical English guide to buying seafood at Seoul's Noryangjin Market, with restaurant payment clues and Korean phrase cards.</description>
       <pubDate>Tue, 08 Dec 2026 20:34:10 +0900</pubDate>
       <guid isPermaLink="true">https://jinyou1129-bit.github.io/seoul-bites-guide/seoul-noryangjin-fish-market-guide.html</guid>
     </item>
@@ -90,4 +97,11 @@
       <guid isPermaLink="true">https://jinyou1129-bit.github.io/seoul-bites-guide/korean-toast-traveler-guide.html</guid>
     </item>
   </channel>
-    <item>      <title>Gomtang in Seoul: 7 Korean Beef Soup Bowls to Know</title>      <link>https://jinyou1129-bit.github.io/seoul-bites-guide/seoul-gomtang-traveler-guide.html</link>      <description>A traveler-friendly guide to seven Korean beef-soup menu terms, ordering tips, Korean phrase cards and FAQs.</description>      <pubDate>Wed, 09 Dec 2026 08:00:00 +0900</pubDate>      <guid isPermaLink="true">https://jinyou1129-bit.github.io/seoul-bites-guide/seoul-gomtang-traveler-guide.html</guid>    </item></rss>
+  <item>
+    <title>Gomtang in Seoul: 7 Korean Beef Soup Bowls to Know</title>
+    <link>https://jinyou1129-bit.github.io/seoul-bites-guide/seoul-gomtang-traveler-guide.html</link>
+    <description>A traveler-friendly guide to seven Korean beef-soup menu terms, ordering tips, Korean phrase cards and FAQs.</description>
+    <pubDate>Wed, 09 Dec 2026 08:00:00 +0900</pubDate>
+    <guid isPermaLink="true">https://jinyou1129-bit.github.io/seoul-bites-guide/seoul-gomtang-traveler-guide.html</guid>
+  </item>
+</rss>
