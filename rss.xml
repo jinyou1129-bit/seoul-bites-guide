@@ -1,126 +1,93 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0"><channel>
-  <item><title>Sweet Potatoes in Seoul: 7 Korean Snacks to Know</title><link>https://jinyou1129-bit.github.io/seoul-bites-guide/seoul-winter-sweet-potato-snacks-guide.html</link><description>A practical guide to seven Korean sweet-potato snack formats, ingredient checks, traveler tips and Korean phrase cards.</description><pubDate>Thu, 10 Dec 2026 03:56:36 +0900</pubDate><guid isPermaLink="true">https://jinyou1129-bit.github.io/seoul-bites-guide/seoul-winter-sweet-potato-snacks-guide.html</guid></item>
-<title>Seoul Bites Guide</title><link>https://jinyou1129-bit.github.io/seoul-bites-guide/</link><description>Practical Seoul food and market guides for travelers.</description>
-  <item><title>Seoul Market Fruit Shopping: 7 Fruits to Explore</title><link>https://jinyou1129-bit.github.io/seoul-bites-guide/seoul-market-fruit-shopping-guide.html</link><description>A practical guide to seven fruits to explore in Seoul markets, with buying checks, Korean phrase cards and traveler FAQs.</description><pubDate>Wed, 09 Dec 2026 19:56:00 +0900</pubDate><guid isPermaLink="true">https://jinyou1129-bit.github.io/seoul-bites-guide/seoul-market-fruit-shopping-guide.html</guid></item>
-<item>      <title>Banchan in Seoul: 7 Korean Side Dishes to Recognize</title>      <link>https://jinyou1129-bit.github.io/seoul-bites-guide/seoul-banchan-side-dishes-guide.html</link>      <description>A traveler-friendly guide to seven Korean side dishes, ingredient questions, Korean phrases and dining tips.</description>      <pubDate>Wed, 09 Dec 2026 16:26:36 +0900</pubDate>      <guid isPermaLink="true">https://jinyou1129-bit.github.io/seoul-bites-guide/seoul-banchan-side-dishes-guide.html</guid>    </item>
-<item>
-      <title>Gwangjang Market: 7 Seoul Bites to Try</title>
-      <link>https://jinyou1129-bit.github.io/seoul-bites-guide/seoul-gwangjang-market-seven-bites-guide.html</link>
-      <description>A practical Gwangjang Market food guide with seven foods to look for, Korean ordering phrases, tips and FAQs.</description>
-      <pubDate>Wed, 09 Dec 2026 14:56:36 +0900</pubDate>
-      <guid isPermaLink="true">https://jinyou1129-bit.github.io/seoul-bites-guide/seoul-gwangjang-market-seven-bites-guide.html</guid>
+<rss version="2.0">
+  <channel>
+    <title>Seoul Bites Guide | Korean Food &amp; Dining for Travelers</title>
+    <link>https://jinyou1129-bit.github.io/seoul-bites-guide/</link>
+    <description>Curated food guides, restaurant ordering tips, and street eats in Seoul.</description>
+    <language>en</language>
+    <item>
+      <title>Corn Cheese in Seoul: 7 Menu Clues and How to Order | Seoul Bites Guide</title>
+      <link>https://jinyou1129-bit.github.io/seoul-bites-guide/seoul-corn-cheese-traveler-guide.html</link>
+      <description>A practical Seoul traveler guide to Korean corn cheese: what is usually in it, how it may be served, useful allergy questions and Korean phrase cards.</description>
+      <pubDate>Thu, 10 Dec 2026 05:30:29 +0900</pubDate>
+      <guid isPermaLink="true">https://jinyou1129-bit.github.io/seoul-bites-guide/seoul-corn-cheese-traveler-guide.html</guid>
     </item>
-<item>
-      <title>Seoul Food Markets: Cash, Cards &amp; Ordering Tips</title>
-      <link>https://jinyou1129-bit.github.io/seoul-bites-guide/seoul-market-cash-card-guide.html</link>
-      <description>Prepare for different payment policies at markets and stalls. What to order, how to pay and what to check before you go: Market snacks.</description>
-      <pubDate>Wed, 09 Dec 2026 05:59:59 +0900</pubDate>
-      <guid isPermaLink="true">https://jinyou1129-bit.github.io/seoul-bites-guide/seoul-market-cash-card-guide.html</guid>
+    <item>
+      <title>How to Find Mild Korean Food in Seoul: 7 Traveler-Friendly Orders</title>
+      <link>https://jinyou1129-bit.github.io/seoul-bites-guide/seoul-mild-korean-food-guide.html</link>
+      <description>A practical Seoul food guide to seven potentially milder Korean dishes, ingredient checks, Korean phrase cards and ordering tips. Recipes and broths vary by restaurant.</description>
+      <pubDate>Thu, 10 Dec 2026 04:29:44 +0900</pubDate>
+      <guid isPermaLink="true">https://jinyou1129-bit.github.io/seoul-bites-guide/seoul-mild-korean-food-guide.html</guid>
     </item>
-<item>
-      <title>Convenience-Store Ice Cream in Seoul: 7 Formats to Compare</title>
-      <link>https://jinyou1129-bit.github.io/seoul-bites-guide/seoul-convenience-store-ice-cream-guide.html</link>
-      <description>A practical guide to seven convenience-store ice cream formats in Seoul, with label checks and Korean phrase cards.</description>
-      <pubDate>Wed, 09 Dec 2026 04:00:18 +0900</pubDate>
-      <guid isPermaLink="true">https://jinyou1129-bit.github.io/seoul-bites-guide/seoul-convenience-store-ice-cream-guide.html</guid>
+    <item>
+      <title>Sweet Potatoes in Seoul: 7 Korean Snacks to Know | Seoul Bites Guide</title>
+      <link>https://jinyou1129-bit.github.io/seoul-bites-guide/seoul-winter-sweet-potato-snacks-guide.html</link>
+      <description>A practical guide to roasted goguma, mattang and other Korean sweet-potato snacks, with ordering tips and ready-to-show Korean phrases for Seoul travelers.</description>
+      <pubDate>Thu, 10 Dec 2026 03:59:26 +0900</pubDate>
+      <guid isPermaLink="true">https://jinyou1129-bit.github.io/seoul-bites-guide/seoul-winter-sweet-potato-snacks-guide.html</guid>
     </item>
-<item>
-      <title>Pojangmacha in Seoul: 7 Tent-Bar Foods and How to Order</title>
-      <link>https://jinyou1129-bit.github.io/seoul-bites-guide/seoul-pojangmacha-ordering-guide.html</link>
-      <description>A practical guide to seven foods often found at Korean pojangmacha tent bars, with ordering tips, Korean phrase cards and FAQs for Seoul visitors.</description>
-      <pubDate>Wed, 09 Dec 2026 01:28:43 +0900</pubDate>
-      <guid isPermaLink="true">https://jinyou1129-bit.github.io/seoul-bites-guide/seoul-pojangmacha-ordering-guide.html</guid>
+    <item>
+      <title>Jjolmyeon in Seoul: 7 Chewy Noodle Tips for Travelers | Seoul Bites Guide</title>
+      <link>https://jinyou1129-bit.github.io/seoul-bites-guide/seoul-jjolmyeon-traveler-guide.html</link>
+      <description>A practical Seoul traveler’s guide to jjolmyeon: chewy noodles, crunchy vegetables, spice checks, useful Korean phrases and ordering tips.</description>
+      <pubDate>Thu, 10 Dec 2026 02:59:51 +0900</pubDate>
+      <guid isPermaLink="true">https://jinyou1129-bit.github.io/seoul-bites-guide/seoul-jjolmyeon-traveler-guide.html</guid>
     </item>
-<item>
-      <title>Juk in Seoul: 7 Korean Porridges to Try</title>
-      <link>https://jinyou1129-bit.github.io/seoul-bites-guide/seoul-korean-porridge-juk-guide.html</link>
-      <description>A practical guide to seven Korean juk porridges to look for in Seoul, with texture notes, ingredient questions and useful Korean ordering phrases.</description>
-      <pubDate>Tue, 08 Dec 2026 22:59:47 +0900</pubDate>
-      <guid isPermaLink="true">https://jinyou1129-bit.github.io/seoul-bites-guide/seoul-korean-porridge-juk-guide.html</guid>
+    <item>
+      <title>Naengmyeon in Seoul: 7 Cold Noodle Styles and How to Order</title>
+      <link>https://jinyou1129-bit.github.io/seoul-bites-guide/seoul-cold-noodles-seven-styles-traveler-guide.html</link>
+      <description>A practical Seoul guide to seven Korean cold-noodle styles, broth and topping checks, Korean ordering phrases, and traveler FAQs.</description>
+      <pubDate>Thu, 10 Dec 2026 02:30:18 +0900</pubDate>
+      <guid isPermaLink="true">https://jinyou1129-bit.github.io/seoul-bites-guide/seoul-cold-noodles-seven-styles-traveler-guide.html</guid>
     </item>
-<item>
-      <title>Solo Dining in Seoul: How to Find a Comfortable Meal</title>
-      <link>https://jinyou1129-bit.github.io/seoul-bites-guide/seoul-solo-dining-guide.html</link>
-      <description>Solo travelers can look for individual portions and clear menus. What to order, how to pay and what to check before you go: Gukbap (국밥).</description>
-      <pubDate>Tue, 08 Dec 2026 20:45:41 +0000</pubDate>
-      <guid isPermaLink="true">https://jinyou1129-bit.github.io/seoul-bites-guide/seoul-solo-dining-guide.html</guid>
+    <item>
+      <title>Seoul Jungbu Market: 7 Dried Seafood Finds for Travelers</title>
+      <link>https://jinyou1129-bit.github.io/seoul-bites-guide/seoul-jungbu-market-dried-seafood-traveler-guide.html</link>
+      <description>A practical English guide to Seoul Jungbu Market’s dried seafood, with shopping checks, Korean phrase cards and travel-friendly FAQs.</description>
+      <pubDate>Thu, 10 Dec 2026 02:00:58 +0900</pubDate>
+      <guid isPermaLink="true">https://jinyou1129-bit.github.io/seoul-bites-guide/seoul-jungbu-market-dried-seafood-traveler-guide.html</guid>
     </item>
-<item>
-      <title>Noryangjin Fish Market: 7 Seafood Shopping Tips</title>
-      <link>https://jinyou1129-bit.github.io/seoul-bites-guide/seoul-noryangjin-fish-market-guide.html</link>
-      <description>A practical English guide to buying seafood at Seoul's Noryangjin Market, with restaurant payment clues and Korean phrase cards.</description>
-      <pubDate>Tue, 08 Dec 2026 20:34:10 +0900</pubDate>
-      <guid isPermaLink="true">https://jinyou1129-bit.github.io/seoul-bites-guide/seoul-noryangjin-fish-market-guide.html</guid>
+    <item>
+      <title>Bindaetteok in Seoul: 7 Mung Bean Pancake Tips and Korean Phrases | Seoul Bites Guide</title>
+      <link>https://jinyou1129-bit.github.io/seoul-bites-guide/seoul-bindaetteok-mung-bean-pancake-traveler-guide.html</link>
+      <description>A practical guide to bindaetteok in Seoul: what is in this savory mung bean pancake, how to order it at a market, and useful Korean phrases for travelers.</description>
+      <pubDate>Thu, 10 Dec 2026 01:29:23 +0900</pubDate>
+      <guid isPermaLink="true">https://jinyou1129-bit.github.io/seoul-bites-guide/seoul-bindaetteok-mung-bean-pancake-traveler-guide.html</guid>
     </item>
-<item>
-      <title>Naengmyeon in Seoul: 7 Cold Noodle Clues</title>
-      <link>https://jinyou1129-bit.github.io/seoul-bites-guide/seoul-naengmyeon-guide.html</link>
-      <description>Compare seven Seoul naengmyeon styles with Korean phrase cards and practical menu checks.</description>
-      <pubDate>Tue, 08 Dec 2026 20:31:45 +0900</pubDate>
-      <guid isPermaLink="true">https://jinyou1129-bit.github.io/seoul-bites-guide/seoul-naengmyeon-guide.html</guid>
-    </item>
-<item>
-      <title>Mandu in Seoul: 7 Dumpling Styles and How to Order</title>
-      <link>https://jinyou1129-bit.github.io/seoul-bites-guide/seoul-mandu-traveler-guide.html</link>
-      <description>A practical guide to seven Korean mandu styles in Seoul, with menu clues, ordering tips, Korean phrase cards and FAQs for travelers.</description>
-      <pubDate>Tue, 08 Dec 2026 20:03:47 +0900</pubDate>
-      <guid isPermaLink="true">https://jinyou1129-bit.github.io/seoul-bites-guide/seoul-mandu-traveler-guide.html</guid>
-    </item>
-<item>
-      <title>Eomuk in Seoul: 7 Korean Fishcake Styles and How to Order</title>
-      <link>https://jinyou1129-bit.github.io/seoul-bites-guide/seoul-eomuk-fishcake-street-food-guide.html</link>
-      <description>A practical Seoul guide to eomuk fishcake: seven menu styles, broth and ingredient questions, and Korean phrases for street stalls.</description>
-      <pubDate>Tue, 08 Dec 2026 18:59:49 +0900</pubDate>
-      <guid isPermaLink="true">https://jinyou1129-bit.github.io/seoul-bites-guide/seoul-eomuk-fishcake-street-food-guide.html</guid>
-    </item>
-<item>
-      <title>Convenience-Store Ramyeon in Seoul: 7 Noodle Styles</title>
-      <link>https://jinyou1129-bit.github.io/seoul-bites-guide/seoul-convenience-store-ramyeon-guide.html</link>
-      <description>A practical Seoul convenience-store ramyeon guide: compare seven noodle styles, use the cooker safely, and order with Korean phrase cards.</description>
-      <pubDate>Tue, 08 Dec 2026 18:00:22 +0900</pubDate>
-      <guid isPermaLink="true">https://jinyou1129-bit.github.io/seoul-bites-guide/seoul-convenience-store-ramyeon-guide.html</guid>
-    </item>
-<item>
-      <title>Kimbap in Seoul: 7 Korean Rolls to Know</title>
-      <link>https://jinyou1129-bit.github.io/seoul-bites-guide/seoul-kimbap-rolls-traveler-guide.html</link>
-      <description>Seven kimbap styles, practical filling checks and Korean phrases for travelers ordering in Seoul.</description>
-      <pubDate>Tue, 08 Dec 2026 17:29:42 +0900</pubDate>
-      <guid isPermaLink="true">https://jinyou1129-bit.github.io/seoul-bites-guide/seoul-kimbap-rolls-traveler-guide.html</guid>
-    </item>
-<item>
-      <title>Seoul Street Toast: 7 Korean Toast Orders and How to Order</title>
-      <link>https://jinyou1129-bit.github.io/seoul-bites-guide/korean-toast-traveler-guide.html</link>
-      <description>A practical guide to Korean street toast in Seoul: seven common fillings and toppings, how to choose, and Korean phrases for ordering.</description>
-      <pubDate>Tue, 08 Dec 2026 16:02:26 +0900</pubDate>
-      <guid isPermaLink="true">https://jinyou1129-bit.github.io/seoul-bites-guide/korean-toast-traveler-guide.html</guid>
-    </item>
-<item>
-      <title>Twigim in Seoul: 7 Korean Fried Snacks and How to Order</title>
-      <link>https://jinyou1129-bit.github.io/seoul-bites-guide/seoul-twigim-street-food-traveler-guide.html</link>
-      <description>A practical guide to seven Korean twigim fried snacks in Seoul, with crispness tips, allergy questions, Korean phrase cards and traveler FAQs.</description>
-      <pubDate>Wed, 09 Dec 2026 17:26:36 +0900</pubDate>
-      <guid isPermaLink="true">https://jinyou1129-bit.github.io/seoul-bites-guide/seoul-twigim-street-food-traveler-guide.html</guid>
-    </item>
-<item>
-    <title>Gomtang in Seoul: 7 Korean Beef Soup Bowls to Know</title>
-    <link>https://jinyou1129-bit.github.io/seoul-bites-guide/seoul-gomtang-traveler-guide.html</link>
-    <description>A traveler-friendly guide to seven Korean beef-soup menu terms, ordering tips, Korean phrase cards and FAQs.</description>
-    <pubDate>Wed, 09 Dec 2026 08:00:00 +0900</pubDate>
-    <guid isPermaLink="true">https://jinyou1129-bit.github.io/seoul-bites-guide/seoul-gomtang-traveler-guide.html</guid>
-  </item>
-<item>
-      <title>Dakgalbi in Seoul: 7 Iron-Plate Tips and Korean Phrases</title>
+    <item>
+      <title>Dakgalbi in Seoul: 7 Iron-Plate Tips and Korean Phrases | Seoul Bites Guide</title>
       <link>https://jinyou1129-bit.github.io/seoul-bites-guide/seoul-dakgalbi-iron-plate-ordering-guide.html</link>
-      <description>A traveler guide to iron-plate and charcoal dakgalbi, spice, toppings, cooking tips and Korean phrase cards.</description>
-      <pubDate>Thu, 10 Dec 2026 00:56:00 +0900</pubDate>
+      <description>A practical traveler guide to Korean dakgalbi: iron-plate and charcoal styles, spice and toppings, table etiquette, useful Korean phrases and FAQs.</description>
+      <pubDate>Thu, 10 Dec 2026 01:01:44 +0900</pubDate>
       <guid isPermaLink="true">https://jinyou1129-bit.github.io/seoul-bites-guide/seoul-dakgalbi-iron-plate-ordering-guide.html</guid>
     </item>
-
-  <item><title>Bindaetteok in Seoul: 7 Mung Bean Pancake Tips and Korean Phrases</title><link>https://jinyou1129-bit.github.io/seoul-bites-guide/seoul-bindaetteok-mung-bean-pancake-traveler-guide.html</link><description>A practical guide to Seoul’s savory mung bean pancake, market ordering, ingredient checks and Korean phrase cards.</description><pubDate>Thu, 10 Dec 2026 01:26:00 +0900</pubDate><guid isPermaLink="true">https://jinyou1129-bit.github.io/seoul-bites-guide/seoul-bindaetteok-mung-bean-pancake-traveler-guide.html</guid></item>
-
-<item><title>Naengmyeon in Seoul: 7 Cold Noodle Styles and How to Order</title><link>https://jinyou1129-bit.github.io/seoul-bites-guide/seoul-cold-noodles-seven-styles-traveler-guide.html</link><description>A practical guide to seven Korean cold-noodle styles, Korean ordering phrases, ingredient checks and traveler FAQs.</description><pubDate>Thu, 10 Dec 2026 02:26:36 +0900</pubDate><guid isPermaLink="true">https://jinyou1129-bit.github.io/seoul-bites-guide/seoul-cold-noodles-seven-styles-traveler-guide.html</guid></item>
-<item><title>Seoul Jungbu Market: 7 Dried Seafood Finds for Travelers</title><link>https://jinyou1129-bit.github.io/seoul-bites-guide/seoul-jungbu-market-dried-seafood-traveler-guide.html</link><description>A traveler guide to seven dried seafood finds at Seoul’s Jungbu Market, with Korean phrase cards and shopping checks.</description><pubDate>Thu, 10 Dec 2026 02:26:36 +0900</pubDate><guid isPermaLink="true">https://jinyou1129-bit.github.io/seoul-bites-guide/seoul-jungbu-market-dried-seafood-traveler-guide.html</guid></item>
-
-<item><title>Jjolmyeon in Seoul: 7 Chewy Noodle Tips for Travelers</title><link>https://jinyou1129-bit.github.io/seoul-bites-guide/seoul-jjolmyeon-traveler-guide.html</link><description>A practical guide to jjolmyeon, chewy noodles, spice and ingredient checks, Korean phrase cards and side-dish ideas.</description><pubDate>Thu, 10 Dec 2026 02:56:36 +0900</pubDate><guid isPermaLink="true">https://jinyou1129-bit.github.io/seoul-bites-guide/seoul-jjolmyeon-traveler-guide.html</guid></item>
-</channel></rss>
+    <item>
+      <title>Gim in Seoul: 7 Korean Seaweed Foods</title>
+      <link>https://jinyou1129-bit.github.io/seoul-bites-guide/seoul-gim-seaweed-food-guide.html</link>
+      <description>A traveler guide to Korean gim, gimbap, seaweed snacks, and useful ordering phrases.</description>
+      <pubDate>Wed, 09 Dec 2026 23:59:38 +0900</pubDate>
+      <guid isPermaLink="true">https://jinyou1129-bit.github.io/seoul-bites-guide/seoul-gim-seaweed-food-guide.html</guid>
+    </item>
+    <item>
+      <title>Jeju Winter Citrus in Seoul: 7 Varieties to Know | Seoul Bites Guide</title>
+      <link>https://jinyou1129-bit.github.io/seoul-bites-guide/seoul-jeju-winter-citrus-traveler-guide.html</link>
+      <description>A traveler-friendly guide to seven Jeju and Korean citrus varieties to look for in Seoul during winter, with seasonality notes and Korean market phrases.</description>
+      <pubDate>Wed, 09 Dec 2026 22:59:06 +0900</pubDate>
+      <guid isPermaLink="true">https://jinyou1129-bit.github.io/seoul-bites-guide/seoul-jeju-winter-citrus-traveler-guide.html</guid>
+    </item>
+    <item>
+      <title>7 Korean Winter Drinks to Try in Seoul | Seoul Bites Guide</title>
+      <link>https://jinyou1129-bit.github.io/seoul-bites-guide/seoul-korean-winter-drinks-guide.html</link>
+      <description>A practical guide to seven Korean traditional drinks for a Seoul winter, with flavor notes, ordering tips and Korean phrase cards.</description>
+      <pubDate>Wed, 09 Dec 2026 22:29:43 +0900</pubDate>
+      <guid isPermaLink="true">https://jinyou1129-bit.github.io/seoul-bites-guide/seoul-korean-winter-drinks-guide.html</guid>
+    </item>
+    <item>
+      <title>Spring Greens in Seoul: 7 Market Finds to Compare | Seoul Bites Guide</title>
+      <link>https://jinyou1129-bit.github.io/seoul-bites-guide/seoul-spring-market-greens-guide.html</link>
+      <description>A seasonal guide to seven Korean spring greens at Seoul markets, with buying and preparation notes, Korean phrases and traveler FAQs.</description>
+      <pubDate>Wed, 09 Dec 2026 21:34:29 +0900</pubDate>
+      <guid isPermaLink="true">https://jinyou1129-bit.github.io/seoul-bites-guide/seoul-spring-market-greens-guide.html</guid>
+    </item>
+  </channel>
+</rss>
