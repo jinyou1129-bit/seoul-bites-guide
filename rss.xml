@@ -1,3 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+<channel>
+  <title>Seoul Bites Guide</title>
+  <link>https://jinyou1129-bit.github.io/seoul-bites-guide/</link>
+  <description>English food guides for travelers in Seoul.</description>
+  <item>
       <title>Naengmyeon in Seoul: 7 Cold Noodle Styles and How to Order</title>
       <link>https://jinyou1129-bit.github.io/seoul-bites-guide/seoul-cold-noodles-seven-styles-traveler-guide.html</link>
       <description>A practical Seoul guide to seven Korean cold-noodle styles, broth and topping checks, Korean ordering phrases, and traveler FAQs.</description>
@@ -56,5 +63,6 @@
       <pubDate>Fri, 11 Dec 2026 11:00:00 +0900</pubDate>
       <description>Complete English guide to conquering Gwangjang Market street food: bindaetteok, mayak gimbap, yukhoe, kalguksu, kkwabaegi, boribap, sundae &amp; tteokbokki, plus ordering phrases and visitor FAQs.</description>
     </item>
-  </channel>
-</rss>    <item><title>How to Order Sundaeguk in Seoul: A Traveler Guide</title><link>https://jinyou1129-bit.github.io/seoul-bites-guide/seoul-sundaeguk-ordering-guide.html</link><description>A traveler guide to Korean sundae soup, seasoning, ingredients and useful Korean ordering phrases.</description><pubDate>Sat, 12 Dec 2026 00:00:00 +0900</pubDate><guid isPermaLink="true">https://jinyou1129-bit.github.io/seoul-bites-guide/seoul-sundaeguk-ordering-guide.html</guid></item>  
+  <item><title>How to Order Sundaeguk in Seoul: A Traveler Guide</title><link>https://jinyou1129-bit.github.io/seoul-bites-guide/seoul-sundaeguk-ordering-guide.html</link><description>A traveler guide to Korean sundae soup, seasoning, ingredients and useful Korean ordering phrases.</description><pubDate>Sat, 12 Dec 2026 00:00:00 +0900</pubDate><guid isPermaLink="true">https://jinyou1129-bit.github.io/seoul-bites-guide/seoul-sundaeguk-ordering-guide.html</guid></item>
+</channel>
+</rss>
