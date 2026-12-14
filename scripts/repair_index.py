@@ -131,8 +131,12 @@ def main():
                             '<a href="./seoul-must-eat-dishes-index.html">', 1)
     (ROOT / 'index.html').write_text(body, encoding='utf-8')
     print(f'index.html: {len(new_cards)} new cards + {len(kept)} existing = {len(new_cards) + len(kept)}')
+    print(f'articles.html: {write_archive()} guides')
 
-    # archive page with every published guide
+
+def write_archive():
+    """Write articles.html: every published guide, newest first."""
+    pages = guide_pages()
     rows = []
     for name in sorted(pages, key=lambda n: (published(n), n), reverse=True):
         title, desc, _read = meta(name)
@@ -181,7 +185,7 @@ def main():
 </html>
 '''
     (ROOT / 'articles.html').write_text(archive, encoding='utf-8')
-    print(f'articles.html: {len(rows)} guides')
+    return len(rows)
 
 
 if __name__ == '__main__':

@@ -151,6 +151,11 @@ def main():
  new_index=index[:offset]+card+index[offset:]
  verify_document(new_index,name)
  path.write_text(new_index,encoding='utf-8'); ET.indent(tree,space='  '); tree.write(site,encoding='utf-8',xml_declaration=True)
+ try:
+  import repair_index
+  print('articles.html:',repair_index.write_archive(),'guides')
+ except Exception as e:
+  print('archive not refreshed:',e)
  print('Published',name,'on',date)
  try:
   import add_engage, add_seo_meta, add_structured_data, improve_seo, add_related_links, rebuild_sitemap
