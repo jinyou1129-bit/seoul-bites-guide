@@ -95,15 +95,42 @@ def grid_offset(index):
  raise ValueError('No guides grid in index.html: expected <div class="card-grid"> inside <section id="guides">')
 
 
+def verify_document(html,name):
+ """A publish must never leave index.html as a bare fragment again.
+
+ The homepage is the only page every guide links back to; when its <!doctype>/<head>/
+ <footer> skeleton disappears the site renders as raw markup and the sitemap stops
+ being refreshed. Check the shape before anything is written.
+ """
+ if not html.lstrip()[:15].lower().startswith('<!doctype'):
+  raise ValueError('index.html does not start with <!doctype; refusing to publish')
+ if len(GRID_RE.findall(html))!=1: raise ValueError('index.html must keep exactly one card grid')
+ for needle in ('</head>','<header','<footer','</html>'):
+  if needle not in html: raise ValueError('index.html lost its '+needle+' block; refusing to publish')
+ if html.count('href="./'+name+'"')+html.count('href="'+name+'"')!=2:
+  raise ValueError('expected the new card link twice (title + read more), found another count')
+
+
 def main():
- topic=next((t for t in TOPICS if not (ROOT/(t[0]+'.html')).exists()),None)
+ pending=[t for t in TOPICS if not (ROOT/(t[0]+'.html')).exists()]
+ nested=[t[0] for t in pending if (ROOT/(t[0]+'.html')).is_dir()]
+ if nested:
+  # A directory with the page name turns /slug.html into a 404; stop instead of publishing into it.
+  raise ValueError('nested page folders must be flattened first: '+', '.join(nested))
+ topic=pending[0] if pending else None
  if topic is None:
   print('Editorial queue exhausted; add new topics before the next post.'); return
- name=topic[0]+'.html'; date=datetime.now(timezone(timedelta(hours=9))).date().isoformat(); path=ROOT/'index.html'; index=path.read_text(encoding='utf-8'); href='./'+name
+ name=topic[0]+'.html'
+ if '/' in name or '\\' in name or not name.endswith('.html'):
+  raise ValueError('invalid page name: '+name)
+ date=datetime.now(timezone(timedelta(hours=9))).date().isoformat(); path=ROOT/'index.html'; index=path.read_text(encoding='utf-8'); href='./'+name
+ if not index.lstrip()[:15].lower().startswith('<!doctype'):
+  raise ValueError('index.html does not start with <!doctype; refusing to publish')
  offset=grid_offset(index)
  body_end=index.find('</body>')
  if body_end!=-1 and offset>body_end: raise ValueError('Guides grid sits outside </body> in index.html; refusing to publish')
- if href in index: raise ValueError('Guide already linked; refusing duplicate')
+ if re.search(r'href="(?:\./)?'+re.escape(name)+r'"',index):
+  raise ValueError('Guide already linked; refusing duplicate')
  category,card_img,badge=CARD_META.get(topic[0],DEFAULT_CARD)
  short=topic[2] if len(topic[2])<=125 else topic[2][:122].rsplit(' ',1)[0]+'…'
  card=('<article class="card" data-category="'+category+'"><div class="card-img-wrapper"><img class="card-img" src="'+card_img.replace('&','&amp;')+'" alt="'+esc(topic[1],quote=True)+'" loading="lazy"><div class="card-overlay"><span class="badge-tag badge-'+category+'">'+badge+'</span><span class="badge reading-time">6 min read</span></div></div><h3><a class="card-link" href="'+href+'">'+esc(topic[1])+'</a></h3><p>'+esc(short)+'</p><a href="'+href+'">Read guide &rarr;</a></article>')
@@ -118,7 +145,12 @@ def main():
  locs={x.text for x in root.findall('{'+ns+'}url/{'+ns+'}loc')}
  if BASE+name not in locs:
   u=ET.SubElement(root,'{'+ns+'}url'); ET.SubElement(u,'{'+ns+'}loc').text=BASE+name; ET.SubElement(u,'{'+ns+'}lastmod').text=date
- (ROOT/name).write_text(render(topic,date),encoding='utf-8'); path.write_text(index[:offset]+card+index[offset:],encoding='utf-8'); ET.indent(tree,space='  '); tree.write(site,encoding='utf-8',xml_declaration=True)
+ page=ROOT/name
+ if page.is_dir(): raise ValueError('refusing to write '+name+': a directory with that name exists')
+ page.write_text(render(topic,date),encoding='utf-8')
+ new_index=index[:offset]+card+index[offset:]
+ verify_document(new_index,name)
+ path.write_text(new_index,encoding='utf-8'); ET.indent(tree,space='  '); tree.write(site,encoding='utf-8',xml_declaration=True)
  print('Published',name,'on',date)
  try:
   import add_engage, add_seo_meta, add_structured_data, improve_seo, add_related_links, rebuild_sitemap
@@ -135,4 +167,9 @@ def main():
   submit_indexnow.main()
  except Exception as e:
   print('SEO blocks not refreshed:',e)
+ try:
+  import check_site
+  if check_site.main()!=0: raise SystemExit('site check failed; fix the problems before the next publish')
+ except ImportError:
+  pass
 if __name__=='__main__': main()
