@@ -4,6 +4,7 @@ from datetime import datetime, timezone, timedelta
 from html import escape as esc
 from pathlib import Path
 import re
+import shutil
 import xml.etree.ElementTree as ET
 ROOT=Path(__file__).resolve().parent.parent
 BASE='https://jinyou1129-bit.github.io/seoul-bites-guide/'
@@ -74,6 +75,48 @@ GRID_RE=re.compile(r'<div[^>]*class="[^"]*\bcard-grid\b[^"]*"[^>]*>',re.I)
 GUIDES_RE=re.compile(r'<section[^>]*\bid="guides"[^>]*>',re.I)
 
 
+def document_ok(html):
+ """Is this index.html a complete page, not the external publisher's truncated fragment?"""
+ return (html.lstrip()[:15].lower().startswith('<!doctype')
+   and len(GRID_RE.findall(html))==1 and '</html>' in html
+   and '<footer' in html and '<header' in html)
+
+
+def flatten_nested():
+ """Turn `slug.html/slug.html` folders (made by the external publisher) back into pages."""
+ for path in [p for p in ROOT.rglob('*.html') if p.is_dir() and '.git' not in p.parts]:
+  file_at_name=path.parent/path.name
+  inner=path/path.name
+  if inner.is_file():
+   text=inner.read_text(encoding='utf-8',errors='ignore')
+   temp=path.parent/(path.name+'.tmpdir')
+   path.rename(temp)
+   file_at_name.write_text(text,encoding='utf-8')
+   shutil.rmtree(temp)
+   print('Flattened nested page folder:',path)
+  elif not any(p.is_file() for p in path.rglob('*')):
+   shutil.rmtree(path)
+   print('Removed empty page folder:',path)
+
+
+def heal_homepage(path):
+ """Rebuild a truncated index.html instead of failing the daily publish.
+
+ An external publisher with the account's GitHub token rewrites the homepage from its
+ own copy now and then, leaving a fragment with no guides grid, so grid_offset() used to
+ stop every scheduled run for days. The stored base document plus every existing card
+ is enough to put the page back together.
+ """
+ html=path.read_text(encoding='utf-8')
+ if document_ok(html): return html
+ import repair_index
+ fixed=repair_index.rebuild()
+ if not document_ok(fixed): raise ValueError('could not rebuild index.html into a complete page')
+ path.write_text(fixed,encoding='utf-8')
+ print('Healed index.html: rebuilt the page from scripts/index_base.html,',len(fixed),'bytes')
+ return fixed
+
+
 def grid_offset(index):
  """Position in index.html where the next guide card goes (right after the grid's opening tag).
 
@@ -112,6 +155,7 @@ def verify_document(html,name):
 
 
 def main():
+ flatten_nested()
  pending=[t for t in TOPICS if not (ROOT/(t[0]+'.html')).exists()]
  nested=[t[0] for t in pending if (ROOT/(t[0]+'.html')).is_dir()]
  if nested:
@@ -123,7 +167,7 @@ def main():
  name=topic[0]+'.html'
  if '/' in name or '\\' in name or not name.endswith('.html'):
   raise ValueError('invalid page name: '+name)
- date=datetime.now(timezone(timedelta(hours=9))).date().isoformat(); path=ROOT/'index.html'; index=path.read_text(encoding='utf-8'); href='./'+name
+ date=datetime.now(timezone(timedelta(hours=9))).date().isoformat(); path=ROOT/'index.html'; index=heal_homepage(path); href='./'+name
  if not index.lstrip()[:15].lower().startswith('<!doctype'):
   raise ValueError('index.html does not start with <!doctype; refusing to publish')
  offset=grid_offset(index)

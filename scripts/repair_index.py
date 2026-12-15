@@ -6,11 +6,13 @@ skeleton and became a bare card fragment, so the site rendered as raw markup and
 scripts/generate_post.py could no longer find <section id="guides"><div class="card-grid">.
 
 This script:
-  1. starts from a known-good document (git commit given on the command line),
+  1. starts from a known-good document (the commit given on the command line, or
+     scripts/index_base.html when the checkout has no history),,
   2. keeps every card whose target page exists, dropping duplicates and dead links,
   3. prepends cards for guides published after that document was written,
   4. writes articles.html listing every published guide,
-so both files can be rebuilt at any time.
+so both files can be rebuilt at any time. generate_post.py calls rebuild() itself when
+index.html has been overwritten by the external publisher as a truncated fragment.
 
 Run: python3 scripts/repair_index.py [<good-commit>]
 """
@@ -22,7 +24,10 @@ import sys
 
 ROOT = Path(__file__).resolve().parent.parent
 BASE = 'https://jinyou1129-bit.github.io/seoul-bites-guide/'
-BASE_COMMIT = sys.argv[1] if len(sys.argv) > 1 else 'c7cda55'
+BASE_COMMIT = sys.argv[1] if len(sys.argv) > 1 else None
+# Stored copy of the last intact homepage. The Actions runner checks out with depth 1,
+# so `git show <old commit>:index.html` is not available there; this file is.
+BASE_FILE = ROOT / 'scripts' / 'index_base.html'
 INFRA = {'index.html', 'about.html', 'advertise.html', 'contact.html', 'privacy.html', 'articles.html'}
 STUBS = {'seoul-cafe-hopping-seongsu-guide.html'}
 IMAGES = {
@@ -94,11 +99,25 @@ def guide_pages():
                   and 'noindex' not in p.read_text(encoding='utf-8', errors='ignore')[:2000])
 
 
-def main():
+def base_document(commit=None):
+    """A complete homepage to rebuild from: the given commit if history has it, else the stored copy."""
+    if commit:
+        text = git('show', f'{commit}:index.html')
+        if text.lstrip()[:15].lower().startswith('<!doctype'):
+            return text
+    if BASE_FILE.is_file():
+        text = BASE_FILE.read_text(encoding='utf-8')
+        if text.lstrip()[:15].lower().startswith('<!doctype'):
+            return text
+    raise SystemExit('no usable base homepage: neither git history nor scripts/index_base.html')
+
+
+def rebuild(commit=None):
+    """Return the repaired homepage document without writing it."""
     pages = guide_pages()
-    base = git('show', f'{BASE_COMMIT}:index.html')
+    base = base_document(commit)
     if not base.lstrip().lower().startswith('<!doctype'):
-        raise SystemExit(f'{BASE_COMMIT}:index.html is not a full document; pick another commit')
+        raise SystemExit(f'{commit}:index.html is not a full document; pick another commit')
     start = base.find('<section id="guides">')
     end = base.find('</section>', start)
     grid_open = base.find('<div class="card-grid">', start)
@@ -129,8 +148,12 @@ def main():
         body = body.replace('<nav><a href="./seoul-must-eat-dishes-index.html">',
                             '<nav><a href="./articles.html">All guides</a>'
                             '<a href="./seoul-must-eat-dishes-index.html">', 1)
-    (ROOT / 'index.html').write_text(body, encoding='utf-8')
     print(f'index.html: {len(new_cards)} new cards + {len(kept)} existing = {len(new_cards) + len(kept)}')
+    return body
+
+
+def main():
+    (ROOT / 'index.html').write_text(rebuild(BASE_COMMIT), encoding='utf-8')
     print(f'articles.html: {write_archive()} guides')
 
 
