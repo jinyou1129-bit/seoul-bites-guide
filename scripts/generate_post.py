@@ -86,7 +86,7 @@ def flatten_nested():
  """Turn `slug.html/slug.html` folders (made by the external publisher) back into pages."""
  for path in [p for p in ROOT.rglob('*.html') if p.is_dir() and '.git' not in p.parts]:
   file_at_name=path.parent/path.name
-  inner=path/path.name
+  inner=next((p for p in sorted(path.rglob(path.name)) if p.is_file()), None)
   if inner.is_file():
    text=inner.read_text(encoding='utf-8',errors='ignore')
    temp=path.parent/(path.name+'.tmpdir')
