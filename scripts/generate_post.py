@@ -221,4 +221,38 @@ def main():
   if check_site.main()!=0: raise SystemExit('site check failed; fix the problems before the next publish')
  except ImportError:
   pass
+ publish_from_ci()
+
+
+def publish_from_ci():
+ """Commit and push here when the run is in GitHub Actions, with a rebase retry.
+
+ The hourly external publisher moves main during the run, and the workflow's own
+ `git push` then fails with 'fetch first' and the whole daily run is red. Pushing from
+ here (the step that follows then finds a clean index and says nothing) makes the run
+ survive that race. Outside Actions this does nothing, so local runs never push.
+ """
+ import os, subprocess, time
+ if os.environ.get('GITHUB_ACTIONS')!='true': return
+ ident=['-c','user.name=github-actions[bot]',
+  '-c','user.email=41898282+github-actions[bot]@users.noreply.github.com']
+ def git(*args): return subprocess.run(['git',*ident,*args],cwd=ROOT,capture_output=True,text=True)
+ git('add','-A')
+ if git('diff','--cached','--quiet').returncode==0:
+  print('Nothing to publish from this run.'); return
+ git('commit','-m','Publish daily Seoul food guide')
+ last=''
+ for attempt in range(3):
+  push=git('push','origin','HEAD:main')
+  if push.returncode==0:
+   print('Pushed the daily guide on attempt',attempt+1); return
+  last=push.stderr
+  time.sleep(5+attempt*5)
+  git('fetch','origin','main')
+  rebase=git('rebase','origin/main')
+  if rebase.returncode!=0:
+   git('rebase','--abort'); last=rebase.stderr; break
+ raise SystemExit('could not push the daily guide: '+last.strip()[:400])
+
+
 if __name__=='__main__': main()
