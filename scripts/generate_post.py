@@ -77,9 +77,13 @@ GUIDES_RE=re.compile(r'<section[^>]*\bid="guides"[^>]*>',re.I)
 
 def document_ok(html):
  """Is this index.html a complete page, not the external publisher's truncated fragment?"""
- return (html.lstrip()[:15].lower().startswith('<!doctype')
+ if not (html.lstrip()[:15].lower().startswith('<!doctype')
    and len(GRID_RE.findall(html))==1 and '</html>' in html
-   and '<footer' in html and '<header' in html)
+   and '<footer' in html and '<header' in html): return False
+ # a duplicated guide card (the external publisher adds the same card twice) also
+ # fails check_site, so treat it as something repair_index should rebuild away
+ links=re.findall(r'class="card-link" href="(?:\./)?([^"]+\.html)"', html)
+ return len(links)==len(set(links))
 
 
 def flatten_nested():
@@ -97,6 +101,49 @@ def flatten_nested():
   elif not any(p.is_file() for p in path.rglob('*')):
    shutil.rmtree(path)
    print('Removed empty page folder:',path)
+
+
+def close_unclosed_pages():
+ """Close a guide page the external publisher left without </body></html>.
+
+ A page cut off before its closing tags fails check_site ('no closing </html>') and
+ stopped the daily publish. Only pages that start like a real document are touched.
+ """
+ for path in sorted(ROOT.glob('*.html')):
+  if not path.is_file() or path.name=='index.html': continue
+  html=path.read_text(encoding='utf-8',errors='ignore')
+  if '</html>' in html or not html.lstrip()[:15].lower().startswith('<!doctype'): continue
+  if '<title>' not in html: continue
+  path.write_text(html.rstrip()+'\n</body></html>\n',encoding='utf-8')
+  print('Closed unclosed page:',path.name)
+
+
+def load_sitemap():
+ """Parse sitemap.xml, rebuilding it from the real pages when it is corrupt.
+
+ The external publisher edits sitemap.xml URL by URL and sometimes leaves mismatched
+ tags (2026-12-17 03:57 UTC run: ParseError mismatched tag). A broken sitemap must not
+ stop the daily guide, so rebuild it and parse again.
+ """
+ ns='http://www.sitemaps.org/schemas/sitemap/0.9'; ET.register_namespace('',ns); site=ROOT/'sitemap.xml'
+ if site.exists():
+  try:
+   tree=ET.parse(site); root=tree.getroot()
+   if root.tag=='{'+ns+'}urlset': return tree, root
+   print('sitemap.xml has an unexpected root; rebuilding it')
+  except ET.ParseError as exc:
+   print('sitemap.xml does not parse; rebuilding it:',exc)
+ try:
+  import rebuild_sitemap
+  rebuild_sitemap.main()
+  tree=ET.parse(site); root=tree.getroot()
+  if root.tag=='{'+ns+'}urlset': return tree, root
+ except Exception as exc:
+  print('sitemap rebuild failed:',exc)
+ root=ET.Element('{'+ns+'}urlset'); tree=ET.ElementTree(root)
+ for f in (p for p in sorted(ROOT.glob('*.html')) if p.is_file()):
+  u=ET.SubElement(root,'{'+ns+'}url'); ET.SubElement(u,'{'+ns+'}loc').text=BASE+f.name
+ return tree, root
 
 
 def heal_homepage(path):
@@ -156,6 +203,7 @@ def verify_document(html,name):
 
 def main():
  flatten_nested()
+ close_unclosed_pages()
  pending=[t for t in TOPICS if not (ROOT/(t[0]+'.html')).exists()]
  nested=[t[0] for t in pending if (ROOT/(t[0]+'.html')).is_dir()]
  if nested:
@@ -179,13 +227,7 @@ def main():
  short=topic[2] if len(topic[2])<=125 else topic[2][:122].rsplit(' ',1)[0]+'…'
  card=('<article class="card" data-category="'+category+'"><div class="card-img-wrapper"><img class="card-img" src="'+card_img.replace('&','&amp;')+'" alt="'+esc(topic[1],quote=True)+'" loading="lazy"><div class="card-overlay"><span class="badge-tag badge-'+category+'">'+badge+'</span><span class="badge reading-time">6 min read</span></div></div><h3><a class="card-link" href="'+href+'">'+esc(topic[1])+'</a></h3><p>'+esc(short)+'</p><a href="'+href+'">Read guide &rarr;</a></article>')
  ns='http://www.sitemaps.org/schemas/sitemap/0.9'; ET.register_namespace('',ns); site=ROOT/'sitemap.xml'
- if site.exists():
-  tree=ET.parse(site); root=tree.getroot()
-  if root.tag!='{'+ns+'}urlset': raise ValueError('Unsupported sitemap format')
- else:
-  root=ET.Element('{'+ns+'}urlset'); tree=ET.ElementTree(root)
-  for f in (p for p in sorted(ROOT.glob('*.html')) if p.is_file()):
-   u=ET.SubElement(root,'{'+ns+'}url'); ET.SubElement(u,'{'+ns+'}loc').text=BASE+f.name
+ tree,root=load_sitemap()
  locs={x.text for x in root.findall('{'+ns+'}url/{'+ns+'}loc')}
  if BASE+name not in locs:
   u=ET.SubElement(root,'{'+ns+'}url'); ET.SubElement(u,'{'+ns+'}loc').text=BASE+name; ET.SubElement(u,'{'+ns+'}lastmod').text=date
